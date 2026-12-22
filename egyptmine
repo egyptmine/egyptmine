@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11100d">
+<title>EgyptMine — Minecraft Server</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#100f0c;--panel:#191711;--panel2:#211d14;--gold:#e6b653;--gold2:#f4d38a;--muted:#a7a092;--line:#393020;--white:#f8f5ed}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Montserrat,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button,a{ -webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+.topbar{height:78px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 6%;background:rgba(16,15,12,.94);border-bottom:1px solid rgba(230,182,83,.17);backdrop-filter:blur(14px)}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px;color:var(--gold);white-space:nowrap}
+.logo span{color:#fff}
+.nav{display:flex;align-items:center;gap:24px}
+.nav a{font-size:10px;font-weight:800;letter-spacing:1px;color:#c5c0b4;transition:.2s}
+.nav a:hover,.nav a.active{color:var(--gold)}
+.menu-btn{display:none;background:none;color:var(--gold);border:1px solid var(--line);padding:9px 12px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--gold);border-radius:6px;padding:13px 20px;background:var(--gold);color:#17130b;font-size:11px;font-weight:900;letter-spacing:.7px;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--gold)}
+.btn.dark{background:#282318;color:var(--gold);border-color:#544323}
+.hero{min-height:650px;display:grid;place-items:center;text-align:center;padding:110px 22px 100px;background:linear-gradient(180deg,rgba(9,8,6,.34),rgba(12,11,8,.7) 55%,var(--bg)),url('https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero-inner{max-width:900px}
+.eyebrow{color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:5px}
+.hero h1{margin:22px 0 15px;font-size:clamp(48px,9vw,104px);line-height:.98;font-weight:900;letter-spacing:4px;color:#f1c66e;text-shadow:0 8px 35px #000}
+.hero p{max-width:650px;margin:0 auto;color:#e1ddd3;font-size:15px;line-height:1.9}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero-note{margin-top:50px;color:#d0c6ae;font-size:10px;letter-spacing:2px}
+section{padding:86px 7%;scroll-margin-top:78px}
+.section-head{text-align:center;margin:0 auto 42px;max-width:700px}
+.section-head .eyebrow{letter-spacing:3px}
+.section-head h2{font-size:clamp(26px,4vw,38px);margin:12px 0;color:var(--white);font-weight:900}
+.section-head p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}
+.gold{color:var(--gold)}
+.container{max-width:1120px;margin:0 auto}
+.panel{background:linear-gradient(145deg,#201c14,#17150f);border:1px solid var(--line);border-radius:12px;padding:26px}
+.status-panel{max-width:720px;margin:auto;text-align:center}
+.status-dot{display:inline-flex;align-items:center;gap:8px;color:#d8c99e;font-size:10px;font-weight:900;letter-spacing:2px}
+.dot{width:8px;height:8px;border-radius:50%;background:#b88c43;box-shadow:0 0 12px #b88c4380}
+.server-ip{font-size:clamp(19px,4vw,27px);font-weight:900;color:var(--gold);margin:16px 0}
+.muted{color:var(--muted);font-size:12px;line-height:1.8}
+.feature-grid,.shop-grid,.rules-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.feature,.product,.rule-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:25px;transition:.25s}
+.feature:hover,.product:hover,.rule-card:hover{transform:translateY(-5px);border-color:#92713a}
+.feature-icon{font-size:28px;margin-bottom:17px}
+.feature h3,.product h3,.rule-card h3{margin:0 0 11px;color:var(--gold);font-size:15px}
+.feature p,.product p,.rule-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.85}
+.product{position:relative;display:flex;flex-direction:column;min-height:300px}
+.product .rank-icon{font-size:30px;margin-bottom:15px}
+.product h3{font-size:20px;letter-spacing:1px}
+.product .price{font-size:28px;font-weight:900;color:#fff;margin:18px 0 12px}
+.product .btn{margin-top:auto;width:100%}
+.product.featured{border-color:#a27d3e;background:linear-gradient(160deg,#302515,#191711 70%)}
+.product .popular{position:absolute;top:14px;right:14px;background:#4b391b;color:var(--gold2);font-size:9px;font-weight:900;padding:6px 8px;border-radius:20px}
+.rules-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rule-number{font-size:10px;color:#9d7b3e;letter-spacing:2px;font-weight:900;margin-bottom:14px}
+.rule-card h3{font-size:14px}
+.rule-card p{font-size:12px}
+.rules-note{max-width:850px;margin:22px auto 0;padding:17px 20px;border-left:3px solid var(--gold);background:#1b1811;color:#bcb4a3;font-size:11px;line-height:1.8}
+.forum-layout{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start}
+.forum-side{position:sticky;top:100px}
+.forum-side h3{color:var(--gold);font-size:13px;margin:0 0 14px}
+.category-list{display:grid;gap:8px}
+.category-btn{width:100%;text-align:left;padding:12px 13px;border-radius:6px;border:1px solid transparent;background:#201d16;color:#c5bdad;font-size:11px;font-weight:800;cursor:pointer}
+.category-btn.active,.category-btn:hover{border-color:#806333;color:var(--gold);background:#292216}
+.forum-main-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px;flex-wrap:wrap}
+.forum-main-top h3{margin:0;font-size:17px}
+.topic-list{display:grid;gap:12px}
+.topic{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:9px}
+.topic-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.topic-tag{color:var(--gold);font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.topic h4{font-size:14px;margin:12px 0 8px}
+.topic p{font-size:12px;color:#b5ae9f;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.topic-meta{font-size:10px;color:#777;margin-top:12px}
+.topic-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.small-btn{padding:9px 12px;font-size:9px}
+.comments{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}
+.comment{font-size:11px;color:#c8c0b1;line-height:1.7;padding:7px 0;border-bottom:1px solid #302a1d}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin:10px 0}
+.field label{display:block;margin-bottom:7px;color:#c8bfae;font-size:10px;font-weight:800;letter-spacing:.5px}
+.field input,.field textarea,.field select{width:100%;border:1px solid #4a3d27;border-radius:6px;background:#100f0c;color:#fff;padding:12px 13px;outline:none;font-size:12px}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.account-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.account-card h3{color:var(--gold);margin:0 0 17px;font-size:16px}
+.account-card .btn{width:100%}
+.account-info{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.pill{padding:7px 10px;background:#2b2417;color:var(--gold2);border-radius:20px;font-size:9px;font-weight:900}
+.history-item{padding:12px 0;border-bottom:1px solid var(--line);font-size:11px;color:#c5bdad}
+.admin-box{margin-top:18px}
+.empty{padding:28px;text-align:center;color:#8f8879;border:1px dashed #51432b;border-radius:9px;font-size:12px}
+.toast{position:fixed;right:22px;bottom:22px;z-index:50;background:#292216;border:1px solid #8b6a31;color:#f1d18b;padding:14px 18px;border-radius:8px;font-size:12px;box-shadow:0 10px 35px #0008;max-width:min(380px,calc(100% - 44px))}
+footer{border-top:1px solid var(--line);padding:30px 7%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#898273;font-size:10px}
+footer strong{color:var(--gold);letter-spacing:2px}
+.modal-backdrop{position:fixed;inset:0;z-index:40;background:#000a;display:grid;place-items:center;padding:20px}
+.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#1b1811;border:1px solid #69502b;border-radius:12px;padding:25px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.modal-head h3{color:var(--gold);margin:0}
+.close{background:transparent;color:#fff;border:1px solid var(--line);padding:7px 10px}
+.hidden{display:none!important}
+@media(max-width:900px){.feature-grid,.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rules-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{gap:13px}.nav a{font-size:9px}}
+@media(max-width:680px){.topbar{height:auto;min-height:70px;padding:14px 5%;flex-wrap:wrap}.menu-btn{display:block}.nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding:8px 0}.nav.open{display:flex}.nav a{padding:9px 0}.topbar>.btn{display:none}.hero{min-height:560px}.feature-grid,.shop-grid,.rules-grid,.account-grid,.form-grid{grid-template-columns:1fr}.forum-layout{grid-template-columns:1fr}.forum-side{position:static}.category-list{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:62px 5%}.forum-main-top{align-items:flex-start}}
+
+/* EgyptMine visual upgrade */
+.hero{position:relative;isolation:isolate;min-height:590px;background-image:linear-gradient(90deg,rgba(10,9,7,.92),rgba(10,9,7,.56)),linear-gradient(0deg,#100f0c 0%,transparent 42%),url('https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=2000&q=85');background-size:cover;background-position:center 46%}
+.hero:after{content:"𓂀";position:absolute;right:8%;top:16%;z-index:-1;color:rgba(230,182,83,.14);font-size:clamp(130px,24vw,300px);line-height:1}
+.hero h1{letter-spacing:.12em;text-shadow:0 8px 35px rgba(0,0,0,.7)}
+.eyebrow{letter-spacing:.2em}
+.btn{box-shadow:0 7px 22px rgba(230,182,83,.13);transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(230,182,83,.25)}
+.panel,.feature,.product,.rule-card,.forum-card{transition:transform .22s,border-color .22s,box-shadow .22s}
+.feature:hover,.rule-card:hover{transform:translateY(-5px);border-color:rgba(230,182,83,.48);box-shadow:0 16px 36px rgba(0,0,0,.2)}
+.shop-intro{display:flex;align-items:center;gap:18px;max-width:900px;margin:0 auto 28px;padding:20px 24px;border:1px solid rgba(230,182,83,.27);border-radius:16px;background:linear-gradient(110deg,rgba(230,182,83,.12),rgba(25,23,17,.8))}
+.shop-intro-mark{font-size:42px;color:var(--gold2);line-height:1}
+.shop-intro strong,.donation-note strong{color:var(--gold2);font-size:15px;letter-spacing:.06em}
+.shop-intro p,.donation-note p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+.egypt-shop{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));align-items:stretch}
+.egypt-shop .product{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:27px 23px 24px;border:1px solid rgba(230,182,83,.2);background:linear-gradient(155deg,rgba(37,31,20,.98),rgba(21,19,14,.98));border-radius:18px;min-height:100%}
+.egypt-shop .product:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,var(--rank-color,var(--gold)),transparent)}
+.egypt-shop .product:hover{transform:translateY(-7px);border-color:var(--rank-color,var(--gold));box-shadow:0 18px 42px rgba(0,0,0,.34)}
+.rank-symbol{font-family:serif;font-size:52px;color:var(--rank-color,var(--gold2));line-height:1.15;text-shadow:0 0 24px rgba(230,182,83,.2);margin:4px 0 12px}
+.rank-tier{font-size:9px;font-weight:800;letter-spacing:.13em;color:var(--muted);min-height:24px}
+.egypt-shop .product h3{font-size:24px;letter-spacing:.13em;margin:5px 0}
+.rank-subtitle{font-size:11px!important;color:var(--rank-color,var(--gold2))!important;min-height:28px}
+.egypt-shop .price{font-size:29px;margin:16px 0 12px;color:var(--rank-color,var(--gold2))}
+.egypt-shop .price small{font-size:10px;color:var(--muted);font-weight:500}
+.perk-list{list-style:none;padding:0;margin:8px 0 24px;flex:1}
+.perk-list li{font-size:11px;color:#ddd5c4;padding:9px 0 9px 22px;border-bottom:1px solid rgba(255,255,255,.055);position:relative;line-height:1.5}
+.perk-list li:before{content:"✦";position:absolute;left:2px;color:var(--rank-color,var(--gold))}
+.egypt-shop .btn{width:100%;margin-top:auto}
+.rank-scarab{--rank-color:#9fc5a0}.rank-scribe{--rank-color:#8fc5d5}.rank-anubis{--rank-color:#d7a6e5}.rank-osiris{--rank-color:#e8c56e}.rank-ra{--rank-color:#ffdf79}
+.egypt-shop .featured{border-color:rgba(215,166,229,.58);box-shadow:0 0 0 1px rgba(215,166,229,.12),0 14px 36px rgba(0,0,0,.2)}
+.egypt-shop .popular{background:#6e4b7c;color:#fff;border-radius:30px;padding:7px 12px;font-size:9px;letter-spacing:.12em;right:14px;top:14px}
+.donation-note{display:flex;gap:15px;align-items:flex-start;max-width:900px;margin:25px auto 0;padding:18px 22px;border-radius:14px;background:rgba(255,255,255,.025);border:1px solid rgba(230,182,83,.14)}
+.donation-note>span{font-size:28px;color:var(--gold)}
+@media(max-width:600px){.hero{min-height:540px;background-position:58% center}.shop-intro{margin-left:16px;margin-right:16px;padding:16px}.egypt-shop{padding-left:16px;padding-right:16px}.donation-note{margin-left:16px;margin-right:16px}}
+
+
+.currency-card{display:grid;grid-template-columns:150px 1fr;gap:25px;align-items:center;max-width:900px;margin:34px auto 0;padding:28px;border-radius:20px;border:1px solid rgba(230,182,83,.35);background:radial-gradient(circle at 12% 20%,rgba(230,182,83,.15),transparent 40%),linear-gradient(135deg,#262013,#17150f);box-shadow:0 18px 48px rgba(0,0,0,.22)}
+.currency-art{display:grid;place-items:center;aspect-ratio:1;border-radius:18px;background:linear-gradient(145deg,rgba(230,182,83,.2),rgba(230,182,83,.04));border:1px solid rgba(230,182,83,.24);font-size:82px;color:var(--gold2);text-shadow:0 0 30px rgba(230,182,83,.3)}
+.currency-content h3{font-size:22px;letter-spacing:.12em;margin:7px 0}
+.currency-content>p{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 18px}
+.currency-total{font-size:32px;font-weight:900;color:var(--gold2);margin-bottom:8px}
+.currency-total small{font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.currency-slider{width:100%;height:8px;appearance:none;border-radius:20px;outline:none;background:linear-gradient(90deg,var(--gold) 0%,var(--gold) 4%,#51452d 4%,#51452d 100%);cursor:pointer;margin:13px 0}
+.currency-slider::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--gold2);border:4px solid #6b5124;box-shadow:0 0 0 4px rgba(230,182,83,.15)}
+.currency-slider::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--gold2);border:4px solid #6b5124;box-shadow:0 0 0 4px rgba(230,182,83,.15)}
+.slider-limits{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:-3px}
+.currency-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:20px}
+.currency-bottom>div{display:flex;flex-direction:column;gap:4px;font-size:11px}
+.currency-bottom strong{font-size:25px;color:var(--gold2)}
+.currency-bottom .btn{white-space:nowrap}
+.currency-rate{font-size:10px;color:var(--muted);margin-top:15px;line-height:1.5}
+@media(max-width:650px){.currency-card{grid-template-columns:1fr;margin:28px 16px 0;padding:20px}.currency-art{width:90px;font-size:55px}.currency-bottom{align-items:stretch;flex-direction:column}.currency-bottom .btn{width:100%}}
+
+
+.rank-bastet{--rank-color:#e6a7c8}.rank-thoth{--rank-color:#85c7c0}.rank-horus{--rank-color:#83b6e8}.rank-seth{--rank-color:#d58c68}.rank-amun{--rank-color:#ffe28a}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="#home">EGYPT<span>MINE</span></a>
+  <button class="menu-btn" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+  <nav class="nav">
+    <a href="#home">ГЛАВНАЯ</a><a href="#about">О СЕРВЕРЕ</a><a href="#shop">МАГАЗИН</a><a href="#rules">ПРАВИЛА</a><a href="#forum">ФОРУМ</a><a href="#account">КАБИНЕТ</a>
+  </nav>
+  <a class="btn ghost" href="#account">ЛИЧНЫЙ КАБИНЕТ</a>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="eyebrow">✦ ВОЙДИ В МИР ДРЕВНЕГО ЕГИПТА ✦</div>
+    <h1>EGYPTMINE</h1>
+    <p>Твоя история начинается здесь. Исследуй мир, строй империю, находи союзников и стань легендой нашего Minecraft-сервера.</p>
+    <div class="hero-actions"><a class="btn" href="#shop">ОТКРЫТЬ МАГАЗИН</a><a class="btn ghost" href="#forum">НА ФОРУМ</a></div>
+    <div class="hero-note">BUILD · SURVIVE · CONQUER</div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="section-head"><div class="eyebrow">ИГРОВОЙ МИР</div><h2>ПРИСОЕДИНЯЙСЯ К <span class="gold">EGYPTMINE</span></h2><p>Скопируй адрес сервера и отправляйся навстречу приключениям.</p></div>
+  <div class="panel status-panel">
+    <div class="status-dot"><span class="dot"></span><span id="statusText">IP СЕРВЕРА</span></div>
+    <div class="server-ip" id="serverIp">play.egyptmine.ru</div>
+    <button class="btn" onclick="copyServerIp()">СКОПИРОВАТЬ IP</button>
+    <p class="muted" style="margin:15px 0 0">Укажи здесь настоящий IP своего Minecraft-сервера.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-head"><div class="eyebrow">ПОЧЕМУ МЫ</div><h2>МИР <span class="gold">EGYPTMINE</span></h2><p>Создай собственную историю в мире, полном возможностей.</p></div>
+  <div class="container feature-grid">
+    <article class="feature"><div class="feature-icon">🏛️</div><h3>УНИКАЛЬНЫЙ МИР</h3><p>Исследуй локации, строй города и открывай новые территории.</p></article>
+    <article class="feature"><div class="feature-icon">⚔️</div><h3>СРАЖЕНИЯ</h3><p>Соревнуйся с другими игроками и докажи своё мастерство.</p></article>
+    <article class="feature"><div class="feature-icon">💎</div><h3>ЭКОНОМИКА</h3><p>Торгуй, развивайся и создавай собственную игровую империю.</p></article>
+    <article class="feature"><div class="feature-icon">👑</div><h3>СООБЩЕСТВО</h3><p>Находи друзей, объединяйся в команды и участвуй в событиях.</p></article>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="section-head">
+    <div class="eyebrow">✦ СОКРОВИЩА ФАРАОНОВ ✦</div>
+    <h2>ЗАЛ <span class="gold">ПРИВИЛЕГИЙ</span></h2>
+    <p>Выбери свой путь и поддержи развитие EgyptMine. Каждый ранг вдохновлён легендами Древнего Египта.</p>
+  </div>
+  <div class="container shop-intro">
+    <div class="shop-intro-mark">𓂀</div>
+    <div><strong>Твоя легенда — твой выбор</strong><p>Привилегии дают стиль и удобство, но не заменяют мастерство. Мы за честную игру без обязательного доната.</p></div>
+  </div>
+  <div class="container shop-grid egypt-shop">
+    <article class="product rank-scarab">
+      <div class="rank-symbol">𓆣</div><div class="rank-tier">I · ПУТЬ ПУТЕШЕСТВЕННИКА</div>
+      <h3>СКАРАБЕЙ</h3><p class="rank-subtitle">Символ удачи и нового начала</p>
+      <div class="price">79 ₽ <small>/ навсегда*</small></div>
+      <ul class="perk-list"><li>Уникальный префикс «Скарабей»</li><li>Золотой цвет ника в чате</li><li>Декоративный набор частиц</li><li>1 дополнительный набор эмоций</li></ul>
+      <button class="btn" onclick="orderRank('СКАРАБЕЙ',79)">ВЫБРАТЬ РАНГ</button>
+    </article>
+    <article class="product rank-scribe">
+      <div class="rank-symbol">𓏞</div><div class="rank-tier">II · ХРАНИТЕЛЬ ЗНАНИЙ</div>
+      <h3>ПИСЕЦ</h3><p class="rank-subtitle">Мудрость древних свитков</p>
+      <div class="price">149 ₽ <small>/ навсегда*</small></div>
+      <ul class="perk-list"><li>Все бонусы ранга «Скарабей»</li><li>Особый префикс «Писец»</li><li>Дополнительные косметические эффекты</li><li>Расширенный набор оформления</li></ul>
+      <button class="btn" onclick="orderRank('ПИСЕЦ',149)">ВЫБРАТЬ РАНГ</button>
+    </article>
+    <article class="product featured rank-anubis">
+      <span class="popular">ВЫБОР ИГРОКОВ</span>
+      <div class="rank-symbol">𓃣</div><div class="rank-tier">III · СТРАЖ ЗАГРОБНОГО МИРА</div>
+      <h3>АНУБИС</h3><p class="rank-subtitle">Сила, честь и тайны пустыни</p>
+      <div class="price">299 ₽ <small>/ навсегда*</small></div>
+      <ul class="perk-list"><li>Все бонусы предыдущих рангов</li><li>Эксклюзивный префикс «Анубис»</li><li>Уникальная аура и частицы</li><li>Особительный цвет сообщений</li><li>Декоративный питомец-скарабей</li></ul>
+      <button class="btn" onclick="orderRank('АНУБИС',299)">ВЫБРАТЬ РАНГ</button>
+    </article>
+    <article class="product rank-osiris">
+      <div class="rank-symbol">𓁹</div><div class="rank-tier">IV · ВЛАДЫКА ВЕЧНОСТИ</div>
+      <h3>ОСИРИС</h3><p class="rank-subtitle">Возрождение и величие</p>
+      <div class="price">499 ₽ <small>/ навсегда*</small></div>
+      <ul class="perk-list"><li>Все бонусы предыдущих рангов</li><li>Престижный префикс «Осирис»</li><li>Особая анимация входа</li><li>Эксклюзивный косметический след</li><li>Дополнительные варианты оформления</li></ul>
+      <button class="btn" onclick="orderRank('ОСИРИС',499)">ВЫБРАТЬ РАНГ</button>
+    </article>
+    <article class="product rank-ra">
+      <div class="rank-symbol">𓇳</div><div class="rank-tier">V · ВЕРШИНА ИМПЕРИИ</div>
+      <h3>РА</h3><p class="rank-subtitle">Сияние бога солнца</p>
+      <div class="price">799 ₽ <small>/ навсегда*</small></div>
+      <ul class="perk-list"><li>Все бонусы предыдущих рангов</li><li>Легендарный префикс «Ра»</li><li>Солнечная аура и эффекты</li><li>Уникальная анимация появления</li><li>Эксклюзивный титул в профиле</li></ul>
+      <button class="btn" onclick="orderRank('РА',799)">ВЫБРАТЬ РАНГ</button>
+    </article>
+    <article class="product rank-bastet">
+      <div class="rank-symbol">𓃠</div><div class="rank-tier">VI · ХРАНИТЕЛЬНИЦА ДОМА</div>
+      <h3>БАСТЕТ</h3><p class="rank-subtitle">Грация, защита и кошачья ловкость</p>
+      <div class="price">999 ₽ <small>/ навсегда*</small></div>
+      <ul class="perk-list"><li>Все бонусы предыдущих рангов</li><li>Префикс «Бастет»</li><li>Эксклюзивный питомец-кошка</li><li>Особые эмоции и эффекты</li><li>Украшение профиля</li></ul>
+      <button class="btn" onclick="orderRank('БАСТЕТ',999)">ВЫБРАТЬ РАНГ</button>
+    </article>
+    <article class="product rank-thoth">
+      <div class="rank-symbol">𓅝</div><div class="rank-tier">VII · ВЛАДЫКА МУДРОСТИ</div>
+      <h3>ТОТ</h3><p class="rank-subtitle">Знания, магия и древние тайны</p>
+      <div class="price">1 299 ₽ <small>/ навсегда*</small></div>
+      <ul class="perk-list"><li>Все бонусы предыдущих рангов</li><li>Префикс «Тот»</li><li>Уникальный эффект книги</li><li>Дополнительные косметические наборы</li><li>Особая рамка профиля</li></ul>
+      <button class="btn" onclick="orderRank('ТОТ',1299)">ВЫБРАТЬ РАНГ</button>
+    </article>
+    <article class="product rank-horus">
+      <div class="rank-symbol">𓅃</div><div class="rank-tier">VIII · ПОВЕЛИТЕЛЬ НЕБЕС</div>
+      <h3>ГОР</h3><p class="rank-subtitle">Сила сокола и взгляд с высоты</p>
+      <div class="price">1 599 ₽ <small>/ навсегда*</small></div>
+      <ul class="perk-list"><li>Все бонусы предыдущих рангов</li><li>Префикс «Гор»</li><li>Соколиная аура</li><li>Анимация входа в лобби</li><li>Эксклюзивный титул</li></ul>
+      <button class="btn" onclick="orderRank('ГОР',1599)">ВЫБРАТЬ РАНГ</button>
+    </article>
+    <article class="product rank-seth">
+      <div class="rank-symbol">𓃩</div><div class="rank-tier">IX · ВЛАСТЕЛИН ПУСТЫНИ</div>
+      <h3>СЕТ</h3><p class="rank-subtitle">Мощь бури и дух приключений</p>
+      <div class="price">1 999 ₽ <small>/ навсегда*</small></div>
+      <ul class="perk-list"><li>Все бонусы предыдущих рангов</li><li>Префикс «Сет»</li><li>Эффект песчаной бури</li><li>Уникальные эмоции</li><li>Особое оформление чата</li></ul>
+      <button class="btn" onclick="orderRank('СЕТ',1999)">ВЫБРАТЬ РАНГ</button>
+    </article>
+    <article class="product rank-amun">
+      <div class="rank-symbol">𓁩</div><div class="rank-tier">X · ВЕРХОВНЫЙ БОГ</div>
+      <h3>АМОН-РА</h3><p class="rank-subtitle">Абсолютное сияние древнего мира</p>
+      <div class="price">2 499 ₽ <small>/ навсегда*</small></div>
+      <ul class="perk-list"><li>Все бонусы предыдущих рангов</li><li>Легендарный префикс «Амон-Ра»</li><li>Корона солнечного света</li><li>Уникальная анимация появления</li><li>Особый титул в профиле</li><li>Полный набор косметики проекта</li></ul>
+      <button class="btn" onclick="orderRank('АМОН-РА',2499)">ВЫБРАТЬ РАНГ</button>
+    </article>
+  </div>
+
+  <div class="container currency-card">
+    <div class="currency-art">𓆣</div>
+    <div class="currency-content">
+      <div class="eyebrow">КАЗНА ФАРАОНА</div>
+      <h3>ЗОЛОТЫЕ СКАРАБЕИ</h3>
+      <p>Выбери количество игровой валюты — стоимость пересчитается автоматически.</p>
+      <div class="currency-total"><span id="currencyAmountLabel">500</span><small> 🪙 СКАРАБЕЕВ</small></div>
+      <input id="currencyAmount" class="currency-slider" type="range" min="100" max="10000" step="100" value="500" oninput="updateCurrency()">
+      <div class="slider-limits"><span>100</span><span>10 000</span></div>
+      <div class="currency-bottom">
+        <div><span class="muted">Стоимость</span><strong id="currencyPrice">245 ₽</strong></div>
+        <button class="btn" onclick="orderCurrency()">КУПИТЬ СКАРАБЕЕВ</button>
+      </div>
+      <div class="currency-rate">Курс для примера: 100 скarabеев = 49 ₽. Реальная оплата пока не подключена.</div>
+    </div>
+  </div>
+
+  <div class="container donation-note">
+    <span>𓋹</span><div><strong>Поддержка проекта</strong><p>*Цены и состав наборов — пример для оформления сайта. Перед запуском настрой реальные права, сроки и совместимость с версиями сервера. Оплата и автоматическая выдача рангов пока не подключены.</p></div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="section-head"><div class="eyebrow">ЧЕСТНАЯ ИГРА</div><h2>ПРАВИЛА <span class="gold">СЕРВЕРА</span></h2><p>Соблюдай правила, уважай игроков и помогай сохранять комфортную атмосферу.</p></div>
+  <div class="container rules-grid">
+    <article class="rule-card"><div class="rule-number">RULE 01</div><h3>УВАЖЕНИЕ</h3><p>Запрещены оскорбления, травля, угрозы, дискриминация и намеренная провокация игроков.</p></article>
+    <article class="rule-card"><div class="rule-number">RULE 02</div><h3>ЧЕСТНАЯ ИГРА</h3><p>Запрещены читы, запрещённые модификации, макросы и сторонние программы для получения преимущества.</p></article>
+    <article class="rule-card"><div class="rule-number">RULE 03</div><h3>БАГИ И ЭКСПЛОЙТЫ</h3><p>Не используй ошибки сервера ради выгоды. О найденных уязвимостях сообщай администрации.</p></article>
+    <article class="rule-card"><div class="rule-number">RULE 04</div><h3>РЕКЛАМА</h3><p>Запрещена реклама посторонних серверов, проектов и услуг без разрешения администрации.</p></article>
+    <article class="rule-card"><div class="rule-number">RULE 05</div><h3>ИМЕНА И ПРИТВОРСТВО</h3><p>Не выдавай себя за владельца, администратора или другого игрока с целью введения в заблуждение.</p></article>
+    <article class="rule-card"><div class="rule-number">RULE 06</div><h3>НАКАЗАНИЯ</h3><p>За нарушения могут применяться предупреждение, ограничение чата или блокировка в зависимости от ситуации.</p></article>
+  </div>
+  <div class="rules-note container">Это шаблон правил. Перед запуском сайта владелец EgyptMine должен проверить формулировки, добавить правила конкретных игровых режимов и указать порядок подачи апелляций.</div>
+</section>
+
+<section id="forum">
+  <div class="section-head"><div class="eyebrow">СООБЩЕСТВО ИГРОКОВ</div><h2>ФОРУМ <span class="gold">EGYPTMINE</span></h2><p>Обсуждай обновления, делись идеями и общайся с другими игроками.</p></div>
+  <div class="container forum-layout">
+    <aside class="forum-side panel">
+      <h3>РАЗДЕЛЫ ФОРУМА</h3>
+      <div class="category-list" id="categoryList">
+        <button class="category-btn active" data-category="Все">✦ Все темы</button>
+        <button class="category-btn" data-category="Новости">📢 Новости</button>
+        <button class="category-btn" data-category="Жалобы">🛡 Жалобы</button>
+        <button class="category-btn" data-category="Предложения">💡 Предложения</button>
+        <button class="category-btn" data-category="Общение">💬 Общение</button>
+      </div>
+      <p class="muted" style="margin-top:18px">Публикации сохраняются в этом браузере. Для общего форума нужна серверная база данных.</p>
+    </aside>
+    <div>
+      <div class="forum-main-top"><h3 id="forumTitle">Все темы</h3><button class="btn" onclick="openTopicForm()">＋ СОЗДАТЬ ТЕМУ</button></div>
+      <div id="topicForm" class="panel hidden" style="margin-bottom:16px">
+        <h3 class="gold" style="margin-top:0">Новая тема</h3>
+        <div class="field"><label for="topicCategory">РАЗДЕЛ</label><select id="topicCategory"><option>Общение</option><option>Предложения</option><option>Жалобы</option><option>Новости</option></select></div>
+        <div class="field"><label for="topicAuthor">ТВОЙ НИК</label><input id="topicAuthor" maxlength="16" placeholder="Например, Steve"></div>
+        <div class="field"><label for="topicTitle">ЗАГОЛОВОК</label><input id="topicTitle" maxlength="90" placeholder="Название темы"></div>
+        <div class="field"><label for="topicBody">СООБЩЕНИЕ</label><textarea id="topicBody" maxlength="3000" placeholder="Напиши своё сообщение..."></textarea></div>
+        <div class="form-actions"><button class="btn" onclick="publishTopic()">ОПУБЛИКОВАТЬ</button><button class="btn dark" onclick="closeTopicForm()">ОТМЕНА</button></div>
+      </div>
+      <div class="topic-list" id="topicList"></div>
+    </div>
+  </div>
+</section>
+
+<section id="account">
+  <div class="section-head"><div class="eyebrow">ТВОЙ ПРОФИЛЬ</div><h2>ЛИЧНЫЙ <span class="gold">КАБИНЕТ</span></h2><p>Профиль игрока и история заказов на этом устройстве.</p></div>
+  <div class="container">
+    <div class="panel account-grid">
+      <div class="account-card"><h3>Профиль игрока</h3><div class="field"><label for="playerName">ИГРОВОЙ НИК</label><input id="playerName" maxlength="16" placeholder="Введи свой ник"></div><button class="btn" onclick="saveProfile()">СОХРАНИТЬ ПРОФИЛЬ</button><div id="profileInfo" class="account-info"></div></div>
+      <div class="account-card"><h3>История заказов</h3><div id="orderHistory" class="muted">Заказов пока нет.</div><p class="muted" style="margin-top:12px">Записи здесь сохраняются только в этом браузере и не подтверждают оплату или выдачу привилегий.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><strong>EGYPTMINE</strong><span>© 2026 EgyptMine. Независимый Minecraft-проект, не связанный с Mojang или Microsoft.</span><a href="#home" class="gold">НАВЕРХ ↑</a></footer>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+const IP_ADDRESS = "play.egyptmine.ru"; // Замени на настоящий IP своего сервера.
+const STORAGE_TOPICS = "egyptmine_topics_v1";
+const STORAGE_PROFILE = "egyptmine_profile_v1";
+const STORAGE_ORDERS = "egyptmine_orders_v1";
+let currentCategory = "Все";
+let topics = loadJSON(STORAGE_TOPICS, [
+  {id:1,category:"Новости",author:"EgyptMine",title:"Добро пожаловать на форум EgyptMine!",body:"Здесь будут появляться новости проекта, объявления и информация об обновлениях. Представляйтесь и знакомьтесь с сообществом!",date:new Date().toLocaleDateString("ru-RU"),comments:[]},
+  {id:2,category:"Предложения",author:"EgyptMine",title:"Какие функции добавить на сервер?",body:"Поделитесь идеями для будущих обновлений. Самые интересные предложения можно будет обсудить с командой проекта.",date:new Date().toLocaleDateString("ru-RU"),comments:[]}
+]);
+function loadJSON(key,fallback){try{const value=JSON.parse(localStorage.getItem(key));return value??fallback}catch{return fallback}}
+function saveJSON(key,value){localStorage.setItem(key,JSON.stringify(value))}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function toast(message){const el=document.getElementById("toast");el.textContent=message;el.classList.remove("hidden");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.classList.add("hidden"),3000)}
+document.getElementById("serverIp").textContent=IP_ADDRESS;
+function copyServerIp(){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(IP_ADDRESS).then(()=>toast("IP сервера скопирован!")).catch(()=>toast("Не удалось скопировать IP."))}else{const t=document.createElement("textarea");t.value=IP_ADDRESS;document.body.appendChild(t);t.select();try{document.execCommand("copy");toast("IP сервера скопирован!")}catch{toast("Скопируй IP вручную: "+IP_ADDRESS)}t.remove()}}
+function orderRank(rank,price){const orders=loadJSON(STORAGE_ORDERS,[]);const order={id:Date.now(),rank,price,date:new Date().toLocaleString("ru-RU"),status:"Заявка без оплаты"};orders.unshift(order);saveJSON(STORAGE_ORDERS,orders);renderOrders();toast("Заявка на привилегию "+rank+" сохранена. Оплата пока не подключена.")}
+function updateCurrency(){const slider=document.getElementById("currencyAmount");if(!slider)return;const amount=Number(slider.value);const price=Math.ceil(amount/100)*49;document.getElementById("currencyAmountLabel").textContent=amount.toLocaleString("ru-RU");document.getElementById("currencyPrice").textContent=price.toLocaleString("ru-RU")+" ₽";const pct=((amount-100)/(10000-100))*100;slider.style.background=`linear-gradient(90deg,var(--gold) 0%,var(--gold) ${pct}%,#51452d ${pct}%,#51452d 100%)`;}
+function orderCurrency(){const amount=Number(document.getElementById("currencyAmount").value);const price=Math.ceil(amount/100)*49;const orders=loadJSON(STORAGE_ORDERS,[]);const order={id:Date.now(),rank:amount.toLocaleString("ru-RU")+" золотых скарабеев",price,date:new Date().toLocaleString("ru-RU"),status:"Заявка без оплаты"};orders.unshift(order);saveJSON(STORAGE_ORDERS,orders);renderOrders();toast("Заявка на "+amount.toLocaleString("ru-RU")+" скарабеев сохранена. Оплата пока не подключена.");}
+
+function renderOrders(){const orders=loadJSON(STORAGE_ORDERS,[]);const el=document.getElementById("orderHistory");el.innerHTML=orders.length?orders.map(o=>`<div class="history-item"><b class="gold">${escapeHTML(o.rank)}</b> · ${o.price} ₽<br><span class="muted">${escapeHTML(o.date)} · ${escapeHTML(o.status)}</span></div>`).join(""):"Заказов пока нет."}
+function saveProfile(){const name=document.getElementById("playerName").value.trim();if(!/^[a-zA-Z0-9_]{3,16}$/.test(name)){toast("Ник должен содержать 3–16 символов: латиница, цифры или _.");return}localStorage.setItem(STORAGE_PROFILE,name);renderProfile();toast("Профиль сохранён на этом устройстве.")}
+function renderProfile(){const name=localStorage.getItem(STORAGE_PROFILE);document.getElementById("playerName").value=name||"";document.getElementById("profileInfo").innerHTML=name?`<span class="pill">ИГРОК</span><span class="muted">Ник: <b>${escapeHTML(name)}</b></span>`:"<span class='muted'>Профиль ещё не настроен.</span>";}
+function openTopicForm(){document.getElementById("topicForm").classList.remove("hidden");document.getElementById("topicForm").scrollIntoView({behavior:"smooth",block:"center"});const profile=localStorage.getItem(STORAGE_PROFILE);if(profile)document.getElementById("topicAuthor").value=profile}
+function closeTopicForm(){document.getElementById("topicForm").classList.add("hidden")}
+function publishTopic(){const category=document.getElementById("topicCategory").value;const author=document.getElementById("topicAuthor").value.trim();const title=document.getElementById("topicTitle").value.trim();const body=document.getElementById("topicBody").value.trim();if(!author||!title||body.length<5){toast("Заполни ник, заголовок и сообщение (минимум 5 символов).");return}if(author.length>16||title.length>90||body.length>3000){toast("Проверь длину полей.");return}topics.unshift({id:Date.now(),category,author,title,body,date:new Date().toLocaleString("ru-RU"),comments:[]});saveJSON(STORAGE_TOPICS,topics);document.getElementById("topicTitle").value="";document.getElementById("topicBody").value="";closeTopicForm();setCategory(category);renderTopics();toast("Тема добавлена в локальный форум.")}
+function setCategory(category){currentCategory=category;document.querySelectorAll(".category-btn").forEach(btn=>btn.classList.toggle("active",btn.dataset.category===category));document.getElementById("forumTitle").textContent=category==="Все"?"Все темы":category}
+function renderTopics(){const list=document.getElementById("topicList");const filtered=topics.filter(t=>currentCategory==="Все"||t.category===currentCategory);list.innerHTML=filtered.length?filtered.map(t=>`<article class="topic"><div class="topic-top"><span class="topic-tag">${escapeHTML(t.category)}</span><span class="muted">${escapeHTML(t.date)}</span></div><h4>${escapeHTML(t.title)}</h4><p>${escapeHTML(t.body)}</p><div class="topic-meta">Автор: ${escapeHTML(t.author)} · Ответов: ${(t.comments||[]).length}</div><div class="topic-actions"><button class="btn dark small-btn" onclick="toggleComments(${t.id})">КОММЕНТАРИИ (${(t.comments||[]).length})</button></div><div class="comments hidden" id="comments-${t.id}">${(t.comments||[]).map(c=>`<div class="comment"><b class="gold">${escapeHTML(c.author)}:</b> ${escapeHTML(c.body)}</div>`).join("")}<div class="field"><label>НИК</label><input id="comment-author-${t.id}" maxlength="16" placeholder="Твой ник"><label>КОММЕНТАРИЙ</label><input id="comment-body-${t.id}" maxlength="500" placeholder="Напиши ответ..."></div><button class="btn small-btn" onclick="addComment(${t.id})">ОТПРАВИТЬ</button></div></article>`).join(""):'<div class="empty">В этом разделе пока нет тем. Будь первым!</div>'}
+function toggleComments(id){document.getElementById("comments-"+id).classList.toggle("hidden")}
+function addComment(id){const topic=topics.find(t=>t.id===id);if(!topic)return;const author=document.getElementById("comment-author-"+id).value.trim();const body=document.getElementById("comment-body-"+id).value.trim();if(!author||body.length<2){toast("Введи ник и комментарий.");return}topic.comments=topic.comments||[];topic.comments.push({author,body});saveJSON(STORAGE_TOPICS,topics);renderTopics();document.getElementById("comments-"+id).classList.remove("hidden");toast("Комментарий добавлен.")}
+document.querySelectorAll(".category-btn").forEach(btn=>btn.addEventListener("click",()=>{setCategory(btn.dataset.category);renderTopics()}));
+document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".nav").classList.remove("open")));
+renderProfile();renderOrders();renderTopics();
+updateCurrency();
+</script>
+</body>
+</html>
